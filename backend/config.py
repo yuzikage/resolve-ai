@@ -1,10 +1,12 @@
 import os
 from pathlib import Path
-
-from dotenv import load_dotenv
+from sys import platform
 
 ROOT = Path(__file__).resolve().parent.parent
-load_dotenv(ROOT / ".env")
+if platform != "emscripten":
+    from dotenv import load_dotenv
+
+    load_dotenv(ROOT / ".env")
 
 CREDIT_CAP_INR = 500
 MERCHANT_ADVANCE_CAP_INR = 500

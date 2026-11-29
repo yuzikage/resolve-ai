@@ -1,6 +1,10 @@
 import { useEffect, useState } from 'react'
 
 export async function request(path, body) {
+  if (import.meta.env.VITE_HOSTED_DEMO === '1') {
+    const { browserRequest } = await import('./browserApi')
+    return browserRequest(path, body)
+  }
   const options = body === undefined ? {} : {
     method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(body),
   }

@@ -10,3 +10,4 @@
 - Update the existing over-limit case when final bank evidence arrives. Send customer updates for material changes and skip unchanged status on automated rechecks.
 - Use presenter-controlled merchant events and a separate append-only merchant ledger. Simulate a 24-hour grace period and a ₹600 combined cap for the dual advances on one bill.
 - Pause new simulated checkouts only for an overdue bill. The matching payment clears the hold. A dispute pauses collection and sends the outstanding advance to a specialist for review.
+- Publish a browser-local deterministic build on GitHub Pages. Reuse the Python policy and SQLite, and isolate each visitor's tab from other runs.

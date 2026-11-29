@@ -24,6 +24,12 @@ Copy `.env.example` to `.env` in the repository root and set `OPENROUTER_API_KEY
 
 Run tests with `.\.venv\Scripts\python.exe -m pytest`.
 
+## Hosted browser demo
+
+The GitHub Pages version runs the deterministic Python simulator and SQLite inside a browser worker using Pyodide. Each open tab has its own simulation and refreshing starts a fresh session. It uses the same policy, wallet and merchant ledgers, and scenario fixtures as the FastAPI app. Use the local FastAPI version for live OpenRouter calls or ElevenLabs audio.
+
+Build the static version with `npm.cmd --prefix frontend run build:hosted`. Publish the contents of `frontend/dist-hosted` as a static site.
+
 ## OpenRouter models
 
 `OPENROUTER_MODEL` defaults to Gemma 4 26B free. OpenRouter can try Gemma 4 31B free on eligible request failures. Set `OPENROUTER_FALLBACK_MODELS` to a comma-separated list to customize this order, or leave it empty for one model. To use OpenRouter's automatic free routing for every call, set `OPENROUTER_MODEL=openrouter/free` and leave `OPENROUTER_FALLBACK_MODELS` empty. The app accepts free model variants and `openrouter/free`.
