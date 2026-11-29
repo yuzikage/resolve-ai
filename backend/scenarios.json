@@ -1,0 +1,78 @@
+{
+  "S1": {
+    "label": "Temporary credit and reversal",
+    "checkout": "Asha pays at a shop. Her bank account shows a debit, and the shop is still waiting for payment confirmation.",
+    "focus": "Watch the bank confirmation, the temporary wallet credit, and the wallet adjustment after the reversal.",
+    "transactions": [
+      {
+        "user_id": "u1",
+        "amount_inr": 300,
+        "bank_script": [
+          "PENDING",
+          {
+            "status": "FAILED",
+            "reason": "DEBITED_NOT_CREDITED"
+          }
+        ],
+        "webhook_after": 8
+      }
+    ]
+  },
+  "S2": {
+    "label": "Payment above the credit cap",
+    "checkout": "Meera buys a phone. Her bank account shows a debit, and the shop still has an unpaid order.",
+    "focus": "Open the specialist’s case and watch the final bank result get added to it.",
+    "transactions": [
+      {
+        "user_id": "u3",
+        "amount_inr": 7500,
+        "bank_script": [
+          "PENDING",
+          {
+            "status": "FAILED",
+            "reason": "DEBITED_NOT_CREDITED"
+          }
+        ]
+      }
+    ]
+  },
+  "S3": {
+    "label": "Bank and shop disagree",
+    "checkout": "Meera tries to pay for an order. Her bank app shows success, but the shop says the payment failed.",
+    "focus": "See both answers in one case file so a specialist can investigate the disagreement.",
+    "transactions": [
+      { "user_id": "u3", "amount_inr": 1200, "bank_script": ["SUCCESS"], "merchant_status": "FAILED" }
+    ]
+  },
+  "S4": {
+    "label": "Scheduled follow-up",
+    "checkout": "Dhruv pays at a shop. The payment stays pending and the simulator sends no reversal notification.",
+    "focus": "Watch the scheduled bank checks discover the failure and trigger a temporary credit.",
+    "transactions": [
+      { "user_id": "u2", "bank_id": "bank-x", "amount_inr": 250, "fire_webhook": false,
+        "bank_script": ["PENDING", "PENDING", { "status": "FAILED", "reason": "DEBITED_NOT_CREDITED" }] }
+    ]
+  },
+  "S5": {
+    "label": "Bank stops answering",
+    "checkout": "Asha’s shop order shows unpaid. Resolve AI asks Bank X what happened to her payment.",
+    "focus": "Watch three bank errors lead to paused checks and a case for a specialist.",
+    "transactions": [
+      { "user_id": "u1", "bank_id": "bank-x", "amount_inr": 400,
+        "bank_script": ["TECHNICAL_ERROR", "TECHNICAL_ERROR", "TECHNICAL_ERROR"] }
+    ]
+  },
+  "S6": {
+    "label": "Third credit hits the daily limit",
+    "checkout": "Dhruv makes three separate small payments in one day. The bank and shop confirm each failure.",
+    "focus": "Watch two credits increase the wallet, then see the third payment go to a specialist.",
+    "transactions": [
+      { "user_id": "u2", "amount_inr": 100,
+        "bank_script": [{ "status": "FAILED", "reason": "DEBITED_NOT_CREDITED" }] },
+      { "user_id": "u2", "amount_inr": 100,
+        "bank_script": [{ "status": "FAILED", "reason": "DEBITED_NOT_CREDITED" }] },
+      { "user_id": "u2", "amount_inr": 100,
+        "bank_script": [{ "status": "FAILED", "reason": "DEBITED_NOT_CREDITED" }] }
+    ]
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "M1": {
+    "label": "Restaurant · Meal already served",
+    "merchant": "Corner Kitchen",
+    "customer_id": "u3",
+    "amount_inr": 300,
+    "fulfillment": "DELIVERED",
+    "story": "Meera finishes her meal. Her bank confirms the debit, while the restaurant’s bill remains unpaid.",
+    "focus": "Follow the customer and merchant advances through a late settlement or an authorized replacement payment."
+  },
+  "M2": {
+    "label": "Grocery · Delayed payment confirmation",
+    "merchant": "Market Basket",
+    "customer_id": "u1",
+    "amount_inr": 250,
+    "fulfillment": "AWAITING_HANDOVER",
+    "story": "Asha is at the grocery counter. Her bank shows a debit and the till is still waiting for payment confirmation.",
+    "focus": "Match the original payment before asking the shopper to pay again."
+  },
+  "M3": {
+    "label": "Salon · Two payments for one bill",
+    "merchant": "Studio Trim",
+    "customer_id": "u2",
+    "amount_inr": 350,
+    "fulfillment": "DELIVERED",
+    "story": "Dhruv already tried paying twice for one haircut when the first attempt appeared stuck.",
+    "focus": "Settle the bill once and prepare a specialist case for the second receipt."
+  },
+  "M4": {
+    "label": "Online shop · Cancelled before dispatch",
+    "merchant": "Parcel Shop",
+    "customer_id": "u3",
+    "amount_inr": 450,
+    "fulfillment": "CANCELLED",
+    "story": "Meera cancelled an online order before it shipped. The original debit is still being checked.",
+    "focus": "Track the bank reversal with no merchant advance or request to pay again."
+  },
+  "M5": {
+    "label": "Repair shop · Work disputed",
+    "merchant": "Neighbourhood Repairs",
+    "customer_id": "u1",
+    "amount_inr": 400,
+    "fulfillment": "DISPUTED",
+    "story": "The repair shop says its bill is due. Asha says the work was never finished.",
+    "focus": "Pause collection and give a specialist the conflicting fulfillment evidence."
+  }
+}
